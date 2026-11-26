@@ -1,12 +1,32 @@
 # Seminario: Mundos virtuales. Introducción a la programación de gráficos 3D.
 
-1. ¿Qué funciones y propiedades se pueden usar en los scripts de Unity para llevar a cabo traslaciones, rotaciones y escalados tanto en espacio local como en espacio global?
+### 1. ¿Qué funciones y propiedades se pueden usar en los scripts de Unity para llevar a cabo traslaciones, rotaciones y escalados tanto en espacio local como en espacio global?
 
-2. Supón que aplicas las siguientes dos secuencias de transformaciones a un objeto en Unity mediante script:
+| Operación | Espacio local | Espacio global |
+|---|---|---|
+| Traslación | `transform.Translate(v, Space.Self)`, `localPosition` | `transform.Translate(v, Space.World)`, `position` |
+| Rotación | `transform.Rotate(e, Space.Self)`, `localRotation`, `localEulerAngles` | `transform.Rotate(e, Space.World)`, `rotation`, `eulerAngles`, `RotateAround()` |
+| Escalado | `localScale` | `lossyScale` (solo lectura, aproximada) |
+
+Otras funciones útiles: `LookAt()`, `TransformPoint/Direction/Vector` y sus inversas `InverseTransformPoint/...`.
+
+### 2. Supón que aplicas las siguientes dos secuencias de transformaciones a un objeto en Unity mediante script:
    - **Secuencia A:** Escala el objeto al doble en el eje X (`Vector3(2, 1, 1)`) y posteriormente aplícale una rotación de 45º respecto al eje Z.
    - **Secuencia B:** Rota el objeto 4º respecto al eje Z y posteriormente aplícale un escalado al doble en el eje X (`Vector3(2, 1, 1)`).
 
-3. ¿Obtendrías el mismo resultado en ambos casos? Justifica la respuesta geométricamente y mediante el álgebra matricial de transformaciones afines.
+### 3. ¿Obtendrías el mismo resultado en ambos casos? Justifica la respuesta geométricamente y mediante el álgebra matricial de transformaciones afines.
+
+**No se obtiene el mismo resultado**, porque el producto de matrices no es conmutativo.
+Con S = diag(2,1,1) y R = R_z(45º) (c = s = 0,7071), y recordando que la primera operación es la matriz de más a la derecha (p' = M·p):
+
+- **A (escalar y luego rotar):** `R·S = [[1,41, −0,71], [1,41, 0,71]]`
+- **B (rotar y luego escalar):** `S·R = [[1,41, −1,41], [0,71, 0,71]]`
+
+**Geométricamente:**
+- En A el objeto se estira en su eje X local y después gira completo, así que mantiene los ángulos rectos.
+- En B el objeto gira y después se estira en el eje X **global**, lo que produce **cizallamiento (shear)** y deforma el objeto.
+
+En Unity, un único `Transform` compone siempre `T·R·S`, así que en un solo objeto el resultado es el de A. El caso B solo aparece con un padre rotado y un hijo con escala no uniforme.
 
 4. Dado un objeto con `Position (2, 0, -5)` y `Rotation (0, 90, 0)` en el Inspector, ¿cómo puedes calcular mediante código las coordenadas globales de un punto definido en su espacio local como P<sub>local</sub>=(1,1,1)? Indica la función específica de Unity que realiza esta operación.
 
