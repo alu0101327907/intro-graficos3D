@@ -1,5 +1,30 @@
 # Seminario: Mundos virtuales. Introducción a la programación de gráficos 3D.
 
+## Progreso del seminario
+
+### Solo teoría
+- [x] 1. Funciones de Transform
+- [x] 2-3. Secuencias A y B
+- [x] 4. TransformPoint
+- [x] 8. Proyección ortográfica
+- [x] 10-11. Matrices de proyección
+- [x] 12. Matriz local → mundo
+- [x] 13. Matriz de vista y signo de Z
+- [x] 16. Matriz de modelo
+- [x] 18. Pipeline del vértice
+
+### Requieren Unity
+- [ ] 5. Esfera recortada por el near plane
+- [ ] 6. Esfera fuera del near plane
+- [ ] 7. FOV y Dolly Zoom
+- [ ] 9. Rotaciones con Quaternion
+- [ ] 14. Script MVP
+- [ ] 15. Rotación en Start
+- [ ] 17. Escena y script de depuración
+- [ ] 19. Matrices dinámicas
+
+## PREGUNTAS
+
 ### 1. ¿Qué funciones y propiedades se pueden usar en los scripts de Unity para llevar a cabo traslaciones, rotaciones y escalados tanto en espacio local como en espacio global?
 
 | Operación | Espacio local | Espacio global |
