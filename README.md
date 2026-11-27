@@ -19,7 +19,7 @@
 - [ ] 7. FOV y Dolly Zoom
 - [ ] 9. Rotaciones con Quaternion
 - [ ] 14. Script MVP
-- [ ] 15. Rotación en Start
+- [x] 15. Rotación en Start
 - [ ] 17. Escena y script de depuración
 - [ ] 18. Pipeline del vértice
 - [ ] 19. Matrices dinámicas
