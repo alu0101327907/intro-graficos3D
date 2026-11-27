@@ -11,7 +11,7 @@
 - [x] 12. Matriz local → mundo
 - [x] 13. Matriz de vista y signo de Z
 - [x] 16. Matriz de modelo
-- [x] 18. Pipeline del vértice
+
 
 ### Requieren Unity
 - [ ] 5. Esfera recortada por el near plane
@@ -21,6 +21,7 @@
 - [ ] 14. Script MVP
 - [ ] 15. Rotación en Start
 - [ ] 17. Escena y script de depuración
+- [ ] 18. Pipeline del vértice
 - [ ] 19. Matrices dinámicas
 
 ## PREGUNTAS
