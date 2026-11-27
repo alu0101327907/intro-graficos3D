@@ -38,6 +38,7 @@ Cálculo manual: la rotación de 90º en Y transforma (1,1,1) en (1,1,−1). Sum
 
 **P_global = (3, 1, −6)**
 
+5. Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (*Near Clip Plane*).
 
 6. Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (*Near Clip Plane*).
 
