@@ -116,7 +116,25 @@ Matrix4x4 V = Camera.main.worldToCameraMatrix;
 
 14. ¿Cómo puedes obtener la matriz para cambiar al sistema de referencia de vista (Camera/View space)? ¿Por qué los valores del eje Z cambian de signo en este espacio respecto al espacio mundial?
 
-15. Escribe un script en Unity que calcule la matriz completa de transformación modelo-vista-proyección (*M * V * P*) para un objeto determinado en la escena y la muestre por consola.
+### 15. Escribe un script en Unity que calcule la matriz completa de transformación modelo-vista-proyección (*M * V * P*) para un objeto determinado en la escena y la muestre por consola.
+
+```csharp
+using UnityEngine;
+
+public class RotacionStart : MonoBehaviour
+{
+    void Start()
+    {
+        Debug.Log("Matriz ANTES de rotar:\n" + transform.localToWorldMatrix);
+
+        transform.Rotate(0f, 45f, 0f, Space.World);
+
+        Debug.Log("Matriz DESPUÉS de rotar:\n" + transform.localToWorldMatrix);
+    }
+}
+```
+
+<img width="302" height="156" alt="image" src="https://github.com/user-attachments/assets/e93a5b0f-e669-4889-8d7a-f289ab25a55f" />
 
 ### 16. Aplica una rotación en el `Start` de uno de los objetos de la escena y muestra en la consola o pantalla la matriz de cambio al sistema de referencias mundial resultante.
 
