@@ -134,7 +134,9 @@ public class RotacionStart : MonoBehaviour
 }
 ```
 
-<img width="302" height="156" alt="image" src="https://github.com/user-attachments/assets/e93a5b0f-e669-4889-8d7a-f289ab25a55f" />
+<img width="360" height="270" alt="image" src="https://github.com/user-attachments/assets/97073356-1a40-4371-b60d-48c6df6203eb" />
+
+<img width="415" height="272" alt="image" src="https://github.com/user-attachments/assets/16365c6e-ddc4-41e9-9e65-21cab070e3eb" />
 
 ### 16. Aplica una rotación en el `Start` de uno de los objetos de la escena y muestra en la consola o pantalla la matriz de cambio al sistema de referencias mundial resultante.
 
