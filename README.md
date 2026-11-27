@@ -28,39 +28,105 @@ Con S = diag(2,1,1) y R = R_z(45º) (c = s = 0,7071), y recordando que la primer
 
 En Unity, un único `Transform` compone siempre `T·R·S`, así que en un solo objeto el resultado es el de A. El caso B solo aparece con un padre rotado y un hijo con escala no uniforme.
 
-4. Dado un objeto con `Position (2, 0, -5)` y `Rotation (0, 90, 0)` en el Inspector, ¿cómo puedes calcular mediante código las coordenadas globales de un punto definido en su espacio local como P<sub>local</sub>=(1,1,1)? Indica la función específica de Unity que realiza esta operación.
+### 4. Dado un objeto con `Position (2, 0, -5)` y `Rotation (0, 90, 0)` en el Inspector, ¿cómo puedes calcular mediante código las coordenadas globales de un punto definido en su espacio local como P<sub>local</sub>=(1,1,1)? Indica la función específica de Unity que realiza esta operación.
 
-5. Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (*Near Clip Plane*).
+```csharp
+Vector3 pGlobal = transform.TransformPoint(new Vector3(1, 1, 1));
+```
 
-6. Sitúa la esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista para que quede completamente fuera de la vista por estar por delante del plano cercano.
+Cálculo manual: la rotación de 90º en Y transforma (1,1,1) en (1,1,−1). Sumando la posición (2,0,−5):
 
-7. ¿Cómo puedes modificar por código el ángulo de visión de la cámara en proyección en perspectiva? ¿Qué efecto visual produce disminuir significativamente dicho ángulo compensándolo con el alejamiento físico de la cámara respecto al objeto (efecto *Dolly Zoom*)?
+**P_global = (3, 1, −6)**
 
-8. Es correcta la siguiente afirmación: *"Para realizar la proyección al espacio 2D, en el inspector de la cámara, cambiaremos el valor de projection, asignándole el valor de orthographic"*. Indicar cómo se realiza esta misma operación desde un script en C#.
 
-9. Especifica cómo realizar las siguientes operaciones de rotación utilizando exclusivamente la estructura Quaternion (evitando Transform.Rotate o el uso de ángulos de Euler directos):
+6. Sitúa una esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista (frustum) de modo que quede recortada parcialmente por el plano de corte cercano (*Near Clip Plane*).
+
+7. Sitúa la esfera de radio 1 en el campo de visión de la cámara y configura mediante script el volumen de vista para que quede completamente fuera de la vista por estar por delante del plano cercano.
+
+### 8. ¿Cómo puedes modificar por código el ángulo de visión de la cámara en proyección en perspectiva? ¿Qué efecto visual produce disminuir significativamente dicho ángulo compensándolo con el alejamiento físico de la cámara respecto al objeto (efecto *Dolly Zoom*)?
+
+La afirmación **es correcta**: en el Inspector se cambia `Projection` a `Orthographic`. Desde script:
+
+```csharp
+cam.orthographic = true;
+cam.orthographicSize = 5f; // mitad de la altura visible
+```
+
+9. Es correcta la siguiente afirmación: *"Para realizar la proyección al espacio 2D, en el inspector de la cámara, cambiaremos el valor de projection, asignándole el valor de orthographic"*. Indicar cómo se realiza esta misma operación desde un script en C#.
+
+### 10. Especifica cómo realizar las siguientes operaciones de rotación utilizando exclusivamente la estructura Quaternion (evitando Transform.Rotate o el uso de ángulos de Euler directos):
    - Una rotación de 60º alrededor del eje Y global.
    - Orientar el eje frontal de un objeto hacia un punto objetivo en el espacio.
    - Una interpolación esférica suave entre dos orientaciones.
 
-10. ¿Cómo puedes averiguar la matriz de proyección en perspectiva que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?
+### 11. ¿Cómo puedes averiguar la matriz de proyección en perspectiva que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?
 
-11. ¿Cómo puedes averiguar la matriz de proyección ortográfica que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?
+Ambas se obtienen con la misma propiedad, que devuelve la matriz de perspectiva u ortográfica según `cam.orthographic`:
 
-12. ¿Cómo puedes obtener la matriz de transformación entre el sistema de coordenadas local de un objeto y el sistema mundial (World)?
+```csharp
+Matrix4x4 P = Camera.main.projectionMatrix;
+```
 
-13. ¿Cómo puedes obtener la matriz para cambiar al sistema de referencia de vista (Camera/View space)? ¿Por qué los valores del eje Z cambian de signo en este espacio respecto al espacio mundial?
+Para la última renderizada, se lee dentro de `OnPreRender` o `RenderPipelineManager.beginCameraRendering` (URP/HDRP). La versión enviada a la GPU es `GL.GetGPUProjectionMatrix(P, false)`.
 
-14. Escribe un script en Unity que calcule la matriz completa de transformación modelo-vista-proyección (*M * V * P*) para un objeto determinado en la escena y la muestre por consola.
 
-15. Aplica una rotación en el `Start` de uno de los objetos de la escena y muestra en la consola o pantalla la matriz de cambio al sistema de referencias mundial resultante.
+### 12. ¿Cómo puedes averiguar la matriz de proyección ortográfica que se ha usado para proyectar la escena al último frame renderizado desde la API de Unity?
 
-16. Explicita la matriz de transformación de modelo (M) 4×4 correspondiente a un objeto cuyo `Transform` en el Inspector indica: `Position (3, 1, 1)`, `Rotation (0, 0, 0)` y `Scale (2, 2, 2)`. Realiza la multiplicación matricial sobre el punto local P=(0.5,0.5,0.5) para obtener sus coordenadas en el espacio de mundo.
+```csharp
+Matrix4x4 M = transform.localToWorldMatrix;
+```
 
-17. Crea una escena en Unity con los siguientes elementos: cámara principal, plano base (como suelo) y tres cubos de distinto color (rojo, verde, azul) colocados en posiciones distintas en el espacio. Realiza un script de depuración adjunto a la cámara que permita visualizar en consola o en pantalla las matrices de transformación (Model, View, Projection) y sus resultados aplicados sobre un vértice de cada cubo.
+La inversa es `transform.worldToLocalMatrix`.
 
-18. Dibuja en un programa de edición gráfica o diagrama el recorrido de las coordenadas de un vértice específico del cubo rojo a lo largo del pipeline gráfico: Local→World→Camera/View→Clip Space→NDC→Viewport/Screen
+### 13. ¿Cómo puedes obtener la matriz de transformación entre el sistema de coordenadas local de un objeto y el sistema mundial (World)?
+
+```csharp
+Matrix4x4 V = Camera.main.worldToCameraMatrix;
+```
+
+**Por qué cambia el signo de Z:** el mundo de Unity es levógiro (left-handed) y la cámara mira hacia **+Z**. El espacio de vista usa la convención de OpenGL, dextrógira (right-handed), con la cámara mirando hacia **−Z**. Se invierte Z, de modo que los puntos delante de la cámara tienen z negativa en el espacio de vista.
+
+
+14. ¿Cómo puedes obtener la matriz para cambiar al sistema de referencia de vista (Camera/View space)? ¿Por qué los valores del eje Z cambian de signo en este espacio respecto al espacio mundial?
+
+15. Escribe un script en Unity que calcule la matriz completa de transformación modelo-vista-proyección (*M * V * P*) para un objeto determinado en la escena y la muestre por consola.
+
+### 16. Aplica una rotación en el `Start` de uno de los objetos de la escena y muestra en la consola o pantalla la matriz de cambio al sistema de referencias mundial resultante.
+
+M = T·R·S con R = I:
+
+```
+M = | 2  0  0  3 |
+    | 0  2  0  1 |
+    | 0  0  2  1 |
+    | 0  0  0  1 |
+```
+
+M · (0,5; 0,5; 0,5; 1)ᵀ = (2·0,5+3; 2·0,5+1; 2·0,5+1; 1) = **(4, 2, 2)**
+
+17. Explicita la matriz de transformación de modelo (M) 4×4 correspondiente a un objeto cuyo `Transform` en el Inspector indica: `Position (3, 1, 1)`, `Rotation (0, 0, 0)` y `Scale (2, 2, 2)`. Realiza la multiplicación matricial sobre el punto local P=(0.5,0.5,0.5) para obtener sus coordenadas en el espacio de mundo.
+
+### 18. Crea una escena en Unity con los siguientes elementos: cámara principal, plano base (como suelo) y tres cubos de distinto color (rojo, verde, azul) colocados en posiciones distintas en el espacio. Realiza un script de depuración adjunto a la cámara que permita visualizar en consola o en pantalla las matrices de transformación (Model, View, Projection) y sus resultados aplicados sobre un vértice de cada cubo.
+
+**Supuestos:** cubo con el Transform del ejercicio 16; cámara en (0,1,−10) mirando a +Z, FOV 60º, aspect 16:9, near 0,3, far 1000, pantalla 1920×1080.
+
+```
+Local ──M──▶ World ──V──▶ View ──P──▶ Clip ──÷w──▶ NDC ──viewport──▶ Screen
+```
+
+| Espacio | Operación | Valor |
+|---|---|---|
+| Local | vértice original | (0,5; 0,5; 0,5) |
+| World | M·p | (4; 2; 2) |
+| View | (x−0, y−1, −(z+10)) | (4; 1; −12) |
+| Clip | P·v (f = 1,732) | (3,897; 1,732; 11,407; w = 12) |
+| NDC | dividir entre w | (0,3248; 0,1443; 0,9506) |
+| Screen | ((x·0,5+0,5)·1920, (y·0,5+0,5)·1080) | **(1271,8; 617,9) px** |
+
+Todas las componentes NDC están en [−1, 1], así que el vértice es visible.
+
+19. Dibuja en un programa de edición gráfica o diagrama el recorrido de las coordenadas de un vértice específico del cubo rojo a lo largo del pipeline gráfico: Local→World→Camera/View→Clip Space→NDC→Viewport/Screen
 
     Indica cómo cambia su valor en cada espacio y aplica la transformación manualmente a un punto (por ejemplo, el vértice `(0.5,0.5,0.5)` registrando los resultados paso a paso.
 
-19. En la escena del ejercicio 16, mueve o rota uno de los cubos y muestra cómo cambian los valores de su matriz de modelo. Rota la cámara y muestra cómo se modifica la matriz de vista. Cambia entre proyección ortográfica y perspectiva en tiempo de ejecución y compara las diferencias numéricas de los elementos de la matriz de proyección.
+20. En la escena del ejercicio 16, mueve o rota uno de los cubos y muestra cómo cambian los valores de su matriz de modelo. Rota la cámara y muestra cómo se modifica la matriz de vista. Cambia entre proyección ortográfica y perspectiva en tiempo de ejecución y compara las diferencias numéricas de los elementos de la matriz de proyección.
